@@ -13,6 +13,17 @@ def add_student():
     print("Student added successfully!")
 
 def view_students():
+    def search_student():
+    roll = input("Enter roll number to search: ")
+
+    for student in students:
+        if student["roll"] == roll:
+            print("Student found!")
+            print("Name:", student["name"])
+            print("Roll Number:", student["roll"])
+            return
+
+    print("Student not found.")
     if not students:
         print("No students found.")
     else:
