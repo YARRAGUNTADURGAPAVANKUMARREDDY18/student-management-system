@@ -12,8 +12,16 @@ def add_student():
     students.append(student)
     print("Student added successfully!")
 
+
 def view_students():
-    def search_student():
+    if not students:
+        print("No students found.")
+    else:
+        for student in students:
+            print(student)
+
+
+def search_student():
     roll = input("Enter roll number to search: ")
 
     for student in students:
@@ -24,17 +32,14 @@ def view_students():
             return
 
     print("Student not found.")
-    if not students:
-        print("No students found.")
-    else:
-        for student in students:
-            print(student)
+
 
 while True:
     print("\n--- Student Management System ---")
     print("1. Add Student")
     print("2. View Students")
     print("3. Exit")
+    print("4. Search Student")
 
     choice = input("Enter your choice: ")
 
@@ -45,5 +50,7 @@ while True:
     elif choice == "3":
         print("Thank you!")
         break
+    elif choice == "4":
+        search_student()
     else:
         print("Invalid choice!")
